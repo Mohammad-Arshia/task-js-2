@@ -1,0 +1,38 @@
+ export const products = [
+  {
+    id: 1,
+    name: "Wireless Headphones",
+    category: "AUDIO",
+    description: "Rich sound, all-day comfort.",
+    price: 50,
+    image:["assets/headphone/headphone-ac.jpg","assets/headphone/headphone2.jpg","assets/headphone/headphone3.jpg","assets/headphone/headphone4.jpg"],
+    tag: "POPULAR",
+  },
+  {
+    id: 2,
+    name: "Everyday Sneakers",
+    category: "FOOTWEAR",
+    description: "Fresh steps, effortless style.",
+    price: 80,
+    image: ["assets/shoes/shoes-ac.jpg","assets/shoes/shoes2.jpg","assets/shoes/shoes3.jpg","assets/shoes/shoes4.jpg",],
+    tag: "NEW",
+  },
+  {
+    id: 3,
+    name: "Wristwatch",
+    category: "ACCESSORIES",
+    description: "Timeless looks for every day.",
+    price: 120,
+    image: ["assets/wristwatch/wristwatch-ac.jpg","assets/wristwatch/wristwatch2.jpg","assets/wristwatch/wristwatch3.jpg","assets/wristwatch/wristwatch4.jpg"],
+    tag: "",
+  },
+  {
+    id: 4,
+    name: "Urban Backpack",
+    category: "LIFESTYLE",
+    description: "Made for wherever you go.",
+    price: 35,
+    image: ["assets/backpack/backpack-ac.jpg","assets/backpack/backpack2.jpg","assets/backpack/backpack3.jpg","assets/backpack/backpack4.jpg"],
+    tag: "",
+  },
+];
