@@ -1,15 +1,8 @@
+import { products } from "../../data/products.js";
+import { cart } from "../../services/storage.js";
 
-import { products } from "./products.js";
-import { cart } from "./storage.js";
 const prolist = document.getElementById("products");
 const productCount = document.getElementById("productCount");
-
-const cartItemsContainer = document.getElementById("cartList");
-const cartCount = document.getElementById("cartBadge");
-const cartTitleCount = document.getElementById("cartItemsContainer");
-export const clearCartButton = document.getElementById("clearBtn");
-const cartEmpty = document.getElementById("cartEmpty");
-const subtotal = document.getElementById("subtotal");
 
 function displayPro() {
   prolist.innerHTML = "";
@@ -71,72 +64,19 @@ function displayPro() {
   });
 
   prolist.append(...proElements);
-
   productCount.textContent = `${products.length} products`;
 }
 
-function renderCart() {
-  cartItemsContainer.innerHTML = "";
-
-  if (cart.length === 0) {
-    cartEmpty.style.display = "block";
-  } else {
-    cartEmpty.style.display = "none";
-  }
-  if (cart.length === 0) {
-    clearCartButton.style.display = "none";
-  } else {
-    clearCartButton.style.display = "block";
-  }
-
-  cart.forEach((product, index) => {
-    const cartItem = document.createElement("div");
-    cartItem.className = "cart-item";
-
-    const productName = document.createElement("span");
-    productName.textContent = product.name;
-
-    const productQuantity = document.createElement("span");
-    productQuantity.textContent = `* ${product.num}`;
-
-    const productPrice = document.createElement("span");
-    productPrice.textContent = "$" + product.price * product.num;
-
-    const removeButton = document.createElement("button");
-    removeButton.className = "remove-btn";
-    removeButton.dataset.cartIndex = index;
-    removeButton.type = "button";
-    removeButton.textContent = "Remove";
-
-    cartItem.append(productName, productQuantity, productPrice, removeButton);
-
-    cartItemsContainer.appendChild(cartItem);
-  });
-
-  cartCount.textContent = cart.length;
-  cartTitleCount.textContent = `(${cart.length})`;
-
-  let total = 0;
-
-  cart.forEach((product) => {
-    total += product.price * product.num;
-  });
-
-  subtotal.textContent = "$" + total;
-
+function renderProductQuantities() {
   const productCards = prolist.querySelectorAll(".product");
-  
 
   productCards.forEach((productCard) => {
     const productId = Number(productCard.dataset.proID);
-
     const currentItem = cart.find((item) => item.id === productId);
-
     const addButton = productCard.querySelector(".add-btn");
     let badge = productCard.querySelector(".cart-badge-small");
 
     if (currentItem) {
-        
       if (!badge) {
         badge = document.createElement("div");
         badge.className = "cart-badge-small";
@@ -155,19 +95,16 @@ function renderCart() {
         decreaseButton.textContent = "-";
 
         badge.append(increaseButton, quantity, decreaseButton);
-
         productCard.appendChild(badge);
-        addButton.style.display = "none";
       }
 
-      const quantity = badge.querySelector(".quantity");
-      quantity.textContent = currentItem.num;
-    } else if (badge) {
-      badge.remove();
+      addButton.style.display = "none";
+      badge.querySelector(".quantity").textContent = currentItem.num;
+    } else {
+      if (badge) badge.remove();
       addButton.style.display = "block";
     }
   });
 }
 
-
-export { displayPro, renderCart };
+export { displayPro, renderProductQuantities };

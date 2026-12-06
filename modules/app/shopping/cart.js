@@ -1,6 +1,5 @@
-
-import { products } from "./products.js";
-import { cart } from "./storage.js";
+import { products } from "../../data/products.js";
+import { cart } from "../../services/storage.js";
 
 function saveCart() {
   localStorage.setItem("cart", JSON.stringify(cart));
@@ -13,14 +12,14 @@ function addToBag(productId) {
     foundItem.num += 1;
   } else {
     const selectedProduct = products.find(
-      (product) => product.id === productId
+      (product) => product.id === productId,
     );
 
     if (!selectedProduct) return;
 
     cart.push({
       ...selectedProduct,
-      num: 1
+      num: 1,
     });
   }
 
@@ -52,7 +51,6 @@ function decreaseItem(productId) {
 }
 
 function removeFromCart(cartIndex) {
-
   cart.splice(cartIndex, 1);
 
   saveCart();
@@ -64,10 +62,4 @@ function clearCart() {
   saveCart();
 }
 
-export {
-  addToBag,
-  increaseItem,
-  decreaseItem,
-  removeFromCart,
-  clearCart
-};
+export { addToBag, increaseItem, decreaseItem, removeFromCart, clearCart };

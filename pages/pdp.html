@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details | MiniShop</title>
+    <link rel="stylesheet" href="../styles/pdp.css" />
+  <script type="module" src="../modules/app/pdp/pdp.js" defer></script>    
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="logo">mini<span>shop.</span></div>
+
+      <nav class="nav">
+        <a href="cart.html" class="cart-link">
+          <img
+            src="../assets/icons/bag.svg"
+            alt="cart"
+            width="24"
+            height="24"
+          />
+          <span>My Cart</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="pdp-container">
+      <section class="product-details" id="productDetails">
+        <div class="product-gallery">
+          <div class="product-images" id="productImages"></div>
+
+          <div class="product-main-image">
+            <img id="mainImage" src="" alt="Product image" />
+          </div>
+        </div>
+
+        <div class="product-info">
+          <span class="product-category" id="productCategory"></span>
+
+          <h1 class="product-name" id="productName"></h1>
+
+          <p class="product-price" id="productPrice"></p>
+
+          <p class="product-description" id="productDescription"></p>
+
+          <div class="product-actions" id="productActions"></div>
+        </div>
+      </section>
+
+      <section class="product-extra">
+        <div class="product-tabs">
+          <button class="tab active" >Overview</button>
+
+          <button class="tab">Reviews</button>
+
+          <button class="tab">Specifications</button>
+        </div>
+
+        <div class="tab-content" id="tabContent"></div>
+      </section>
+    </main>
+  </body>
+</html>

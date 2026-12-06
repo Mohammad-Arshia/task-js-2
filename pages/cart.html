@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="../modules/app/shopping/cart-controller.js" defer></script>
+    <link rel="stylesheet" href="../styles/cart.css">
+    <title>cart</title>
+</head>
+<body>
+    <header class="header">
+     <div class="logo">mini<span>shop.</span></div>
+      <nav class="nav">
+        <a href="index.html" class="cart-link">
+          <img src="../assets/icons/products.svg" alt="cart" width="24" height="24" />
+          <span>Products List</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </nav>
+    </header>
+    <main class="container">
+        <section class="cart" id="cart">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Your picks</p>
+                    <h2 class="cart-title" id="cart-title">
+                        Shopping cart
+                        <span class="cart-items" id="cartItemsContainer">(0)</span>
+                    </h2>
+                </div>
+                <button type="button" class="clear-btn" id="clearBtn">
+                    Clear all
+                </button>
+            </div>
+            <div class="cart-list" id="cartList"></div>
+            <p class="cart-empty" id="cartEmpty">
+                Your cart is empty. Add something you like.
+            </p>
+            
+            <footer class="cart-footer">
+                <p>Subtotal</p>
+                <span class="subtotal" id="subtotal">$0</span>
+            </footer>
+        </section>
+    </main>
+</body>
+</html>
